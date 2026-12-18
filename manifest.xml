@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="77acbb5f-e161-4aad-a2c5-d5ade4969397" type="watchface" name="@Strings.AppName" entry="OmniDigitalApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="4.2.0">
+    <iq:application id="72f616be-08f1-4b61-9503-8e57983cecdb" type="watchface" name="@Strings.AppName" entry="OmniDigitalApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="4.2.0">
         <iq:products>
             <iq:product id="approachs50"/>
             <iq:product id="approachs7042mm"/>
