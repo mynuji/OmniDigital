@@ -186,6 +186,10 @@ If you enjoy using OmniDigital, you can support future updates through either op
 - **Buy Me a Coffee**: [buymeacoffee.com/nuji](https://buymeacoffee.com/nuji)
 - **PayPal.me**: [paypal.me/nuji99](https://paypal.me/nuji99)
 
+<p align="center">
+  <a href="https://buymeacoffee.com/nuji"><img src="docs/screenshots/buymeacoffee_qr.png" alt="Buy Me a Coffee QR code" width="220" /></a>
+</p>
+
 > Thank you so much for your support, feedback, and happy running!
 
 ---
