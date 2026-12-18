@@ -1,0 +1,25 @@
+<drawables>
+    <bitmap id="WxSun" filename="wx_sun.png" />
+    <bitmap id="WxPartly" filename="wx_partly.png" />
+    <bitmap id="WxCloud" filename="wx_cloud.png" />
+    <bitmap id="WxRain" filename="wx_rain.png" />
+    <bitmap id="WxSnow" filename="wx_snow.png" />
+    <bitmap id="BtOff" filename="bt_off.png" />
+    <bitmap id="IcRun" filename="ic_run.png" />
+    <bitmap id="IcBolt" filename="ic_bolt.png" />
+    <bitmap id="IcHeart" filename="ic_heart.png" />
+    <bitmap id="IcSteps" filename="ic_steps.png" />
+    <bitmap id="IcRecov" filename="ic_recov.png" />
+    <bitmap id="IcBell" filename="ic_bell.png" />
+    <bitmap id="IcFlame" filename="ic_flame.png" />
+    <bitmap id="IcAlarm" filename="ic_alarm.png" />
+    <bitmap id="IcDnd" filename="ic_dnd.png" />
+    <bitmap id="IcDrop" filename="ic_drop.png" />
+    <bitmap id="IcWind" filename="ic_wind.png" />
+    <bitmap id="IcStress" filename="ic_stress.png" />
+    <bitmap id="IcGlobe" filename="ic_globe.png" />
+    <bitmap id="IcDist" filename="ic_dist.png" />
+    <bitmap id="IcAlt" filename="ic_alt.png" />
+    <bitmap id="IcPress" filename="ic_press.png" />
+    <bitmap id="IcStairs" filename="ic_stairs.png" />
+</drawables>

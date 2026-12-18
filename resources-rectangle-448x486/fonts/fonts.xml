@@ -1,0 +1,8 @@
+<fonts>
+    <font id="FontHero" filename="font_hero.fnt" antialias="true" />
+    <font id="FontHeroAod" filename="font_hero_aod.fnt" antialias="true" />
+    <font id="FontSec" filename="font_sec.fnt" antialias="true" />
+    <font id="FontLarge" filename="font_large.fnt" antialias="true" />
+    <font id="FontMedium" filename="font_medium.fnt" antialias="true" />
+    <font id="FontSmall" filename="font_small.fnt" antialias="true" />
+</fonts>

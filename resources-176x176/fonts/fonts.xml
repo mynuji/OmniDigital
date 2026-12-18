@@ -1,0 +1,8 @@
+<fonts>
+    <font id="FontHero" filename="font_hero.fnt" />
+    <font id="FontHeroAod" filename="font_hero_aod.fnt" />
+    <font id="FontSec" filename="font_sec.fnt" />
+    <font id="FontLarge" filename="font_large.fnt" />
+    <font id="FontMedium" filename="font_medium.fnt" />
+    <font id="FontSmall" filename="font_small.fnt" />
+</fonts>

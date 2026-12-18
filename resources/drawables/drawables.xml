@@ -1,0 +1,26 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <bitmap id="WxSun" filename="wx_sun.png" dithering="none" />
+    <bitmap id="WxPartly" filename="wx_partly.png" dithering="none" />
+    <bitmap id="WxCloud" filename="wx_cloud.png" dithering="none" />
+    <bitmap id="WxRain" filename="wx_rain.png" dithering="none" />
+    <bitmap id="WxSnow" filename="wx_snow.png" dithering="none" />
+    <bitmap id="BtOff" filename="bt_off.png" dithering="none" />
+    <bitmap id="IcRun" filename="ic_run.png" dithering="none" automaticPalette="false" />
+    <bitmap id="IcBolt" filename="ic_bolt.png" dithering="none" />
+    <bitmap id="IcHeart" filename="ic_heart.png" dithering="none" />
+    <bitmap id="IcSteps" filename="ic_steps.png" dithering="none" />
+    <bitmap id="IcRecov" filename="ic_recov.png" dithering="none" />
+    <bitmap id="IcBell" filename="ic_bell.png" dithering="none" />
+    <bitmap id="IcFlame" filename="ic_flame.png" dithering="none" />
+    <bitmap id="IcAlarm" filename="ic_alarm.png" dithering="none" />
+    <bitmap id="IcDnd" filename="ic_dnd.png" dithering="none" />
+    <bitmap id="IcDrop" filename="ic_drop.png" dithering="none" />
+    <bitmap id="IcWind" filename="ic_wind.png" dithering="none" />
+    <bitmap id="IcStress" filename="ic_stress.png" dithering="none" />
+    <bitmap id="IcGlobe" filename="ic_globe.png" dithering="none" />
+    <bitmap id="IcDist" filename="ic_dist.png" dithering="none" />
+    <bitmap id="IcAlt" filename="ic_alt.png" dithering="none" />
+    <bitmap id="IcPress" filename="ic_press.png" dithering="none" />
+    <bitmap id="IcStairs" filename="ic_stairs.png" dithering="none" />
+</drawables>
