@@ -223,8 +223,8 @@ class OmniDigitalView extends WatchUi.WatchFace {
         _heroColonW = dc.getTextWidthInPixels(":", hf);
         _secPairW   = dc.getTextWidthInPixels("00", sf);
 
-        var weeklyPx = (_r * 0.115f).toNumber();
-        if (weeklyPx < 15) { weeklyPx = 15; }
+        var weeklyPx = (_r * 0.128f).toNumber();
+        if (weeklyPx < 16) { weeklyPx = 16; }
         _vecFontWeekly = loadVectorFont(weeklyPx);
 
         _wxSun    = WatchUi.loadResource(Rez.Drawables.WxSun) as WatchUi.BitmapResource;
@@ -478,7 +478,7 @@ class OmniDigitalView extends WatchUi.WatchFace {
     private function drawDateAndWeather(dc as Dc, info as Gregorian.Info) as Void {
         var dateStr = _data.formatDateString(info);
         var dateFont = (_fLarge != null) ? _fLarge : Graphics.FONT_SMALL;
-        var dateY = _cy - (_r * 0.640f).toNumber();
+        var dateY = _cy - (_r * 0.655f).toNumber();
         dc.setColor(_dateColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(_cx, dateY, dateFont, dateStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
@@ -489,7 +489,7 @@ class OmniDigitalView extends WatchUi.WatchFace {
         var iconBmp = getWeatherBitmap(wx[:icon] as Symbol);
 
         var wxFont = (_fSmall != null) ? _fSmall : Graphics.FONT_XTINY;
-        var wxY = _cy - (_r * 0.510f).toNumber();
+        var wxY = _cy - (_r * 0.520f).toNumber();
         var hasHiLo = (loTemp.length() > 0 && hiTemp.length() > 0);
 
         if (!hasHiLo) {
@@ -553,10 +553,10 @@ class OmniDigitalView extends WatchUi.WatchFace {
         var wind = wx[:wind] as String;
 
         var font = (_fSmall != null) ? _fSmall : Graphics.FONT_XTINY;
-        var y = _cy - (_r * 0.390f).toNumber();
-        var gap = (_r * 0.055f).toNumber();
-        if (gap < 6) { gap = 6; }
-        var maxRowW = (_r * 1.64f).toNumber();
+        var y = _cy - (_r * 0.392f).toNumber();
+        var gap = (_r * 0.048f).toNumber();
+        if (gap < 5) { gap = 5; }
+        var maxRowW = (_r * 1.66f).toNumber();
 
         // 필수 항목 폭 계산
         var notifStr = (notif > 0) ? notif.format("%d") : "";
@@ -713,9 +713,9 @@ class OmniDigitalView extends WatchUi.WatchFace {
             var rx = startX + timeW + rightGap + rightW / 2;
             dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
             if (showSecNow) {
-                dc.drawText(rx, timeY - (_r * 0.110f).toNumber(), tagFont, ampm, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+                dc.drawText(rx, timeY - (_r * 0.116f).toNumber(), tagFont, ampm, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
                 dc.setColor(0xD1D5DB, Graphics.COLOR_TRANSPARENT);
-                dc.drawText(rx, timeY + (_r * 0.068f).toNumber(), secFont, ssStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+                dc.drawText(rx, timeY + (_r * 0.072f).toNumber(), secFont, ssStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             } else {
                 dc.drawText(rx, timeY + (_r * 0.040f).toNumber(), tagFont, ampm, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             }
@@ -729,17 +729,17 @@ class OmniDigitalView extends WatchUi.WatchFace {
         dc.setColor(0x222936, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(1);
 
-        var divTopY = _cy + (_r * 0.145f).toNumber();
+        var divTopY = _cy + (_r * 0.135f).toNumber();
         var topHalfW = (_r * 0.78f).toNumber();
         dc.drawLine(_cx - topHalfW, divTopY, _cx + topHalfW, divTopY);
 
-        var vTop = divTopY + (_r * 0.04f).toNumber();
-        var vBot = _cy + (_r * 0.545f).toNumber();
+        var vTop = divTopY + (_r * 0.036f).toNumber();
+        var vBot = _cy + (_r * 0.555f).toNumber();
         var vOff = (_r * 0.285f).toNumber();
         dc.drawLine(_cx - vOff, vTop, _cx - vOff, vBot);
         dc.drawLine(_cx + vOff, vTop, _cx + vOff, vBot);
 
-        var divBotY = _cy + (_r * 0.585f).toNumber();
+        var divBotY = _cy + (_r * 0.592f).toNumber();
         var botHalfW = (_r * 0.58f).toNumber();
         dc.drawLine(_cx - botHalfW, divBotY, _cx + botHalfW, divBotY);
     }
@@ -751,14 +751,14 @@ class OmniDigitalView extends WatchUi.WatchFace {
     //    우: 걸음 수 + 목표 진행 바 + 칼로리
     // ========================================================================
     private function drawTelemetryDock(dc as Dc) as Void {
-        var colL = _cx - (_r * 0.535f).toNumber();
+        var colL = _cx - (_r * 0.555f).toNumber();
         var colC = _cx;
-        var colR = _cx + (_r * 0.535f).toNumber();
+        var colR = _cx + (_r * 0.555f).toNumber();
 
-        var yRow1 = _cy + (_r * 0.235f).toNumber();
-        var yRow2 = _cy + (_r * 0.340f).toNumber();
-        var yBar  = _cy + (_r * 0.408f).toNumber();
-        var yRow4 = _cy + (_r * 0.495f).toNumber();
+        var yRow1 = _cy + (_r * 0.232f).toNumber();
+        var yRow2 = _cy + (_r * 0.342f).toNumber();
+        var yBar  = _cy + (_r * 0.415f).toNumber();
+        var yRow4 = _cy + (_r * 0.505f).toNumber();
 
         var fVal = (_fMed != null) ? _fMed : Graphics.FONT_SMALL;
         var fSub = (_fSmall != null) ? _fSmall : Graphics.FONT_XTINY;
@@ -801,9 +801,9 @@ class OmniDigitalView extends WatchUi.WatchFace {
         drawIconAndTextCentered(dc, _icHeart, hrStr, fVal, 0xFFFFFF, colC, yRow1, 4);
 
         var gW = (_r * 0.45f).toNumber();
-        var gH = (_r * 0.135f).toNumber();
+        var gH = (_r * 0.132f).toNumber();
         var gX = colC - gW / 2;
-        var gY = _cy + (_r * 0.295f).toNumber();
+        var gY = _cy + (_r * 0.298f).toNumber();
         drawHrSparkline(dc, gX, gY, gW, gH);
 
         var vo2 = _data.getVo2Max();
@@ -840,8 +840,8 @@ class OmniDigitalView extends WatchUi.WatchFace {
     // ========================================================================
     private function drawBottomFooter(dc as Dc) as Void {
         var font = (_fSmall != null) ? _fSmall : Graphics.FONT_XTINY;
-        var y1 = _cy + (_r * 0.690f).toNumber();
-        var y2 = _cy + (_r * 0.815f).toNumber();
+        var y1 = _cy + (_r * 0.698f).toNumber();
+        var y2 = _cy + (_r * 0.825f).toNumber();
 
         var bat = _data.getBatteryInfo();
         var pct = bat[:pct] as Number;
@@ -849,8 +849,8 @@ class OmniDigitalView extends WatchUi.WatchFace {
         var batCol = isCrit ? 0xFF453A : ((pct <= 20) ? 0xF59E0B : 0x4ADE80);
         var batStr = pct.format("%d") + "%";
 
-        var leftX = _cx - (_r * 0.305f).toNumber();
-        var rightX = _cx + (_r * 0.305f).toNumber();
+        var leftX = _cx - (_r * 0.315f).toNumber();
+        var rightX = _cx + (_r * 0.335f).toNumber();
 
         if (_dualZone != 0) {
             var dual = _data.getDualTimeDisplay(_dualZone);
@@ -870,9 +870,9 @@ class OmniDigitalView extends WatchUi.WatchFace {
         var press = outdoor[:press];
         var floors = _data.getFloorsClimbed();
 
-        var gap = (_r * 0.060f).toNumber();
-        if (gap < 6) { gap = 6; }
-        var maxRow2W = (_r * 1.18f).toNumber();
+        var gap = (_r * 0.052f).toNumber();
+        if (gap < 5) { gap = 5; }
+        var maxRow2W = (_r * 1.15f).toNumber();
 
         var altStr = (alt instanceof Number) ? (alt.format("%d") + "m") : "";
         var pressStr = (press instanceof Number) ? press.format("%d") : "";

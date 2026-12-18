@@ -1,6 +1,10 @@
 # OmniDigital - Digital Watch Face
 
 <p align="center">
+  <img src="docs/screenshots/omnidigital_banner.png" alt="OmniDigital - Digital Watch Face Banner" width="100%" />
+</p>
+
+<p align="center">
   <strong>High-Visibility Digital Watch Face with Running, Health, Weather, Outdoor &amp; World Time Telemetry</strong><br/>
   초대형 시·분 가독성과 러닝·건강·날씨·아웃도어·세계 시간을 아이콘 중심으로 담은 가민 디지털 워치페이스<br/>
   <sub>Version 1.0.0 · API Level 4.2.0+ · Forerunner 970 (454×454 AMOLED) &amp; 72 Garmin Devices across 12 Resolution Packs</sub>
@@ -12,6 +16,12 @@
   <a href="#supported-devices--architecture">Architecture &amp; Build</a> ·
   <a href="#faq--troubleshooting">FAQ</a> ·
   <a href="#support-the-developer--개발자-응원하기">Buy Me a Coffee ☕</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/screen_en_orange.png" alt="Tactical Orange (EN · 24H · Dual Time)" width="220" />&nbsp;&nbsp;
+  <img src="docs/screenshots/screen_ko_cyan.png" alt="Runner Cyan (KO · 24H · Daily Distance)" width="220" />&nbsp;&nbsp;
+  <img src="docs/screenshots/screen_en_green.png" alt="Neon Green (EN · 12H · Weekly Goal Met)" width="220" />
 </p>
 
 ---

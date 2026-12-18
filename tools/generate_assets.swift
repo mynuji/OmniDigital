@@ -662,21 +662,21 @@ let fontSpecs: [FontSpec] = [
     ),
     FontSpec(
         id: "FontLarge", fileBase: "font_large",
-        sizeRatio: 0.112, minPx: 14,
+        sizeRatio: 0.128, minPx: 15,
         latinFont: "HelveticaNeue-Bold", koreanFont: "AppleSDGothicNeo-Bold",
         charset: buildCharset(extra: "일월화수목금토日月火水木金土·"),
         tabularDigits: false, outlineWidth: 0
     ),
     FontSpec(
         id: "FontMedium", fileBase: "font_medium",
-        sizeRatio: 0.094, minPx: 13,
+        sizeRatio: 0.108, minPx: 14,
         latinFont: "HelveticaNeue-Bold", koreanFont: "AppleSDGothicNeo-Bold",
         charset: buildCharset(extra: cjkFullExtra),
         tabularDigits: false, outlineWidth: 0
     ),
     FontSpec(
         id: "FontSmall", fileBase: "font_small",
-        sizeRatio: 0.078, minPx: 12,
+        sizeRatio: 0.092, minPx: 13,
         latinFont: "HelveticaNeue-Medium", koreanFont: "AppleSDGothicNeo-Medium",
         charset: buildCharset(extra: cjkFullExtra),
         tabularDigits: false, outlineWidth: 0
