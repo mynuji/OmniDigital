@@ -7,7 +7,7 @@
 <p align="center">
   <strong>High-Visibility Digital Watch Face with Running, Health, Weather, Outdoor &amp; World Time Telemetry</strong><br/>
   초대형 시·분 가독성과 러닝·건강·날씨·아웃도어·세계 시간을 아이콘 중심으로 담은 가민 디지털 워치페이스<br/>
-  <sub>Version 1.0.0 · API Level 4.2.0+ · Forerunner 970 (454×454 AMOLED) &amp; 72 Garmin Devices across 12 Resolution Packs</sub>
+  <sub>Version 1.0.1 · API Level 4.2.0+ · Forerunner 970 (454×454 AMOLED) &amp; 72 Garmin Devices across 12 Resolution Packs</sub>
 </p>
 
 <p align="center">
@@ -181,6 +181,7 @@ OmniDigital/
 
 ### Changelog / 변경 이력
 
+- **v1.0.1**: Added dedicated **Sunrise & Sunset icons** (horizon + rising/setting half-sun + directional arrow) across all 12 resolution packs so sunrise/sunset times are unmistakable at a glance; enlarged non-time fonts (+11–18%) and refined spacing for crisp legibility across all data zones.
 - **v1.0.0**: Initial release — giant tabular digital clock with customizable Time/Date/Accent colors and 12h/24h support, 12 o'clock curved weekly running arch with tangent-rotated runner icon, icon-first weather (`↓Low ↑High`, humidity, wind) & notification bar, 3-column telemetry dock (Body Battery/Recovery/Stress · HR/24-pt Trend/VO2 MAX · Steps/Calories), 81-zone World Dual Time with Daily Distance smart fallback, Altitude/Pressure/Floors footer, Touch & Hold shortcuts, dimmed hollow-outline AMOLED AOD, battery & security hardening, and 72-device multi-resolution support.
 
 ---

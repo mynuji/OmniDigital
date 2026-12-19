@@ -6,7 +6,7 @@ import Toybox.WatchUi;
 class OmniDigitalApp extends Application.AppBase {
 
     private static const DEV_NAME    = "myjunu@naver.com";
-    private static const APP_VERSION = "1.0.0";
+    private static const APP_VERSION = "1.0.1";
     private static const DEV_WEBSITE = "https://github.com/mynuji/OmniDigital";
 
     private var _view as OmniDigitalView?;
