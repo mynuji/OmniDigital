@@ -33,7 +33,7 @@
 
 **OmniDigital - Digital Watch Face** is designed for runners and everyday Garmin users who want **instant, unmistakable time legibility** paired with rich training, health, weather, outdoor, and smart notification telemetry—without visual clutter.
 
-Built around the **Forerunner 970 (454×454 AMOLED)** and scaled across **12 resolution packs (72 Garmin models)**, OmniDigital uses **6 precision custom bitmap fonts** (including a giant tabular hero clock and hollow-outline AMOLED AOD digits) and **23 custom 4× supersampled icons** to present dense telemetry cleanly at a glance.
+Built around the **Forerunner 970 (454×454 AMOLED)** and scaled across **12 resolution packs (72 Garmin models)**, OmniDigital uses **6 precision custom bitmap fonts** (including a giant tabular hero clock and hollow-outline AMOLED AOD digits) and **25 custom 4× supersampled icons** to present dense telemetry cleanly at a glance.
 
 ### Screen Layout & Features
 
@@ -84,7 +84,7 @@ Built around the **Forerunner 970 (454×454 AMOLED)** and scaled across **12 res
 
 **OmniDigital - Digital Watch Face**는 **어느 상황에서도 0.3초 만에 읽히는 초대형 시·분 가독성**과 러닝·건강·날씨·아웃도어·스마트 알림 정보를 텍스트 노이즈 없이 한눈에 볼 수 있도록 설계한 Garmin Connect IQ 디지털 워치페이스입니다.
 
-**Forerunner 970 (454×454 AMOLED)**을 중심으로 **12개 해상도 팩(72개 가민 기종)**에 대응하며, **6종의 정밀 커스텀 비트맵 폰트**(초대형 고정폭 시·분 및 번인 방지 아웃라인 AOD 폰트 포함)와 **23종의 4× 슈퍼샘플링 아이콘**을 조합해 많은 정보를 깔끔하고 직관적으로 표현합니다.
+**Forerunner 970 (454×454 AMOLED)**을 중심으로 **12개 해상도 팩(72개 가민 기종)**에 대응하며, **6종의 정밀 커스텀 비트맵 폰트**(초대형 고정폭 시·분 및 번인 방지 아웃라인 AOD 폰트 포함)와 **25종의 4× 슈퍼샘플링 아이콘**을 조합해 많은 정보를 깔끔하고 직관적으로 표현합니다.
 
 ### 화면 구성 및 주요 기능
 
@@ -145,7 +145,7 @@ OmniDigital/
 │   ├── OmniDigitalDelegate.mc   # Long-press gesture delegate
 │   ├── DataManager.mc           # Multi-tier TTL sensor/weather/outdoor/81-timezone manager
 │   └── SettingsMenu.mc          # On-watch Menu2 submenus with focus restoration
-├── resources*/                  # 12 resolution packs (23 icons + 6 custom BMFonts + i18n)
+├── resources*/                  # 12 resolution packs (25 icons + 6 custom BMFonts + i18n)
 └── tools/
     ├── generate_assets.swift    # macOS CoreGraphics/CoreText 4× supersampled asset & BMFont generator
     └── generate_assets.sh       # Automated multi-resolution generation script
@@ -154,7 +154,7 @@ OmniDigital/
 ### Build & Development / 빌드 방법
 
 1. Install the **Monkey C (Garmin Connect IQ)** VS Code extension and Connect IQ SDK **4.2.0+**.
-2. To regenerate all 12 resolution packs (23 icons + 6 custom BMFonts) on macOS:
+2. To regenerate all 12 resolution packs (25 icons + 6 custom BMFonts) on macOS:
    ```bash
    ./tools/generate_assets.sh
    ```

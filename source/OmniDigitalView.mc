@@ -92,6 +92,8 @@ class OmniDigitalView extends WatchUi.WatchFace {
     private var _icAlt as WatchUi.BitmapResource?;
     private var _icPress as WatchUi.BitmapResource?;
     private var _icStairs as WatchUi.BitmapResource?;
+    private var _icSunrise as WatchUi.BitmapResource?;
+    private var _icSunset as WatchUi.BitmapResource?;
 
     // AOD 8단계 ±3px 번인 방지 픽셀 시프트 테이블
     private const AOD_OFFSETS = [
@@ -250,6 +252,8 @@ class OmniDigitalView extends WatchUi.WatchFace {
         _icAlt    = WatchUi.loadResource(Rez.Drawables.IcAlt) as WatchUi.BitmapResource;
         _icPress  = WatchUi.loadResource(Rez.Drawables.IcPress) as WatchUi.BitmapResource;
         _icStairs = WatchUi.loadResource(Rez.Drawables.IcStairs) as WatchUi.BitmapResource;
+        _icSunrise = WatchUi.loadResource(Rez.Drawables.IcSunrise) as WatchUi.BitmapResource;
+        _icSunset  = WatchUi.loadResource(Rez.Drawables.IcSunset) as WatchUi.BitmapResource;
     }
 
     function onShow() as Void {
@@ -566,9 +570,11 @@ class OmniDigitalView extends WatchUi.WatchFace {
             notifW = bw + 3 + dc.getTextWidthInPixels(notifStr, font);
         }
 
+        var sunBmp = isSunrise ? _icSunrise : _icSunset;
         var arrowW = (_r * 0.042f).toNumber();
         if (arrowW < 7) { arrowW = 7; }
-        var sunW = arrowW + 3 + dc.getTextWidthInPixels(sunTime, font);
+        var sunIconW = (sunBmp != null) ? sunBmp.getWidth() : arrowW;
+        var sunW = sunIconW + 4 + dc.getTextWidthInPixels(sunTime, font);
 
         var alarmW = (alarms > 0 && _icAlarm != null) ? _icAlarm.getWidth() : 0;
         var dndW   = (dnd && _icDnd != null) ? _icDnd.getWidth() : 0;
@@ -614,10 +620,15 @@ class OmniDigitalView extends WatchUi.WatchFace {
             curX += dc.getTextWidthInPixels(notifStr, font) + gap;
         }
 
-        // 2) 일출/일몰 화살표 + 시각
+        // 2) 일출/일몰 아이콘 + 시각
         var sunCol = isSunrise ? 0xFBBF24 : 0xFB923C;
-        drawSunArrow(dc, curX + arrowW / 2, y, arrowW, isSunrise, sunCol);
-        curX += arrowW + 3;
+        if (sunBmp != null) {
+            dc.drawBitmap(curX, y - sunBmp.getHeight() / 2, sunBmp);
+            curX += sunBmp.getWidth() + 4;
+        } else {
+            drawSunArrow(dc, curX + arrowW / 2, y, arrowW, isSunrise, sunCol);
+            curX += arrowW + 4;
+        }
         dc.setColor(sunCol, Graphics.COLOR_TRANSPARENT);
         dc.drawText(curX, y, font, sunTime, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         curX += dc.getTextWidthInPixels(sunTime, font) + gap;

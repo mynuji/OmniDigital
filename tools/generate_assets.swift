@@ -573,6 +573,63 @@ func renderStairsIcon(spec: TargetSpec) -> CGImage {
     }
 }
 
+func renderSunEventIcon(spec: TargetSpec, isSunrise: Bool) -> CGImage {
+    return renderSimpleIcon(spec: spec, wRatio: 0.050, hRatio: 0.044) { ctx, fw, fh, mono in
+        let sunCol   = mono ? rgba(255, 255, 255) : (isSunrise ? rgba(251, 191, 36) : rgba(251, 146, 60))
+        let arrowCol = mono ? rgba(255, 255, 255) : (isSunrise ? rgba(254, 240, 138) : rgba(249, 115, 22))
+        let horizY   = fh * 0.82
+        let sunR     = fw * 0.24
+
+        // Half-sun dome sitting cleanly on the horizon
+        ctx.setFillColor(sunCol)
+        ctx.move(to: CGPoint(x: fw * 0.50 - sunR, y: horizY))
+        ctx.addArc(center: CGPoint(x: fw * 0.50, y: horizY), radius: sunR, startAngle: .pi, endAngle: 0, clockwise: false)
+        ctx.closePath()
+        ctx.fillPath()
+
+        // Horizon baseline
+        ctx.setStrokeColor(sunCol)
+        ctx.setLineWidth(fw * 0.095)
+        ctx.setLineCap(.round)
+        ctx.move(to: CGPoint(x: fw * 0.08, y: horizY))
+        ctx.addLine(to: CGPoint(x: fw * 0.92, y: horizY))
+        ctx.strokePath()
+
+        // Left & right diagonal sun rays
+        ctx.setLineWidth(fw * 0.08)
+        let rIn = sunR * 1.28
+        let rOut = sunR * 1.62
+        for deg in [-150.0, -30.0] {
+            let rad = CGFloat(deg) * .pi / 180.0
+            ctx.move(to: CGPoint(x: fw * 0.50 + cos(rad) * rIn, y: horizY + sin(rad) * rIn))
+            ctx.addLine(to: CGPoint(x: fw * 0.50 + cos(rad) * rOut, y: horizY + sin(rad) * rOut))
+        }
+        ctx.strokePath()
+
+        // Clear directional arrow (Up = Sunrise, Down = Sunset) centered above the sun
+        ctx.setStrokeColor(arrowCol)
+        ctx.setLineWidth(fw * 0.095)
+        ctx.setLineCap(.round)
+        ctx.setLineJoin(.round)
+        let ax = fw * 0.50
+        let aTop = fh * 0.10
+        let aBot = fh * 0.42
+        let head = fw * 0.15
+        ctx.move(to: CGPoint(x: ax, y: aTop))
+        ctx.addLine(to: CGPoint(x: ax, y: aBot))
+        if isSunrise {
+            ctx.move(to: CGPoint(x: ax - head, y: aTop + head))
+            ctx.addLine(to: CGPoint(x: ax, y: aTop))
+            ctx.addLine(to: CGPoint(x: ax + head, y: aTop + head))
+        } else {
+            ctx.move(to: CGPoint(x: ax - head, y: aBot - head))
+            ctx.addLine(to: CGPoint(x: ax, y: aBot))
+            ctx.addLine(to: CGPoint(x: ax + head, y: aBot - head))
+        }
+        ctx.strokePath()
+    }
+}
+
 func writeDrawablesXML(spec: TargetSpec, includeLauncherIcon: Bool) {
     let dith = spec.isMIP ? "" : " dithering=\"none\""
     var lines = ["<drawables>"]
@@ -603,6 +660,8 @@ func writeDrawablesXML(spec: TargetSpec, includeLauncherIcon: Bool) {
         ("IcAlt", "ic_alt.png"),
         ("IcPress", "ic_press.png"),
         ("IcStairs", "ic_stairs.png"),
+        ("IcSunrise", "ic_sunrise.png"),
+        ("IcSunset", "ic_sunset.png"),
     ] {
         let extra = (!spec.isMIP && id == "IcRun") ? " automaticPalette=\"false\"" : ""
         lines.append("    <bitmap id=\"\(id)\" filename=\"\(file)\"\(dith)\(extra) />")
@@ -890,9 +949,11 @@ for spec in targets {
     savePNG(renderAltIcon(spec: spec), to: "\(spec.folder)/ic_alt.png")
     savePNG(renderPressIcon(spec: spec), to: "\(spec.folder)/ic_press.png")
     savePNG(renderStairsIcon(spec: spec), to: "\(spec.folder)/ic_stairs.png")
+    savePNG(renderSunEventIcon(spec: spec, isSunrise: true), to: "\(spec.folder)/ic_sunrise.png")
+    savePNG(renderSunEventIcon(spec: spec, isSunrise: false), to: "\(spec.folder)/ic_sunset.png")
 
     writeDrawablesXML(spec: spec, includeLauncherIcon: spec.folder == "resources/drawables")
     generateFontsForTarget(spec: spec)
-    print("  ✓ \(spec.folder) (\(spec.width)x\(spec.height)) — 23 icons + 6 custom fonts generated")
+    print("  ✓ \(spec.folder) (\(spec.width)x\(spec.height)) — 25 icons + 6 custom fonts generated")
 }
 print("Done!")

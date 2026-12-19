@@ -22,4 +22,6 @@
     <bitmap id="IcAlt" filename="ic_alt.png" dithering="none" />
     <bitmap id="IcPress" filename="ic_press.png" dithering="none" />
     <bitmap id="IcStairs" filename="ic_stairs.png" dithering="none" />
+    <bitmap id="IcSunrise" filename="ic_sunrise.png" dithering="none" />
+    <bitmap id="IcSunset" filename="ic_sunset.png" dithering="none" />
 </drawables>
